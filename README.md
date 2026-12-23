@@ -8,6 +8,20 @@ It transforms simulated and real-world RF/wireless measurements into validated, 
 
 ---
 
+## Images
+
+
+<img width="1280" height="734" alt="image" src="https://github.com/user-attachments/assets/74dba112-27fc-4ae3-aedf-619e35172747" />
+
+
+<img width="896" height="487" alt="image" src="https://github.com/user-attachments/assets/520bc495-6533-4823-8988-e6f343c93252" />
+
+
+<img width="965" height="670" alt="image" src="https://github.com/user-attachments/assets/1ca9736d-ee6d-4e0b-b087-5448c1d58744" />
+
+
+
+
 ## Core Capabilities
 
 - **Wireless Data Generation (`Module A`):** Reproducible 3GPP `TDL`, `CDL` MIMO, `AWGN`, and **3D Ray Tracing (`sionna-rt` `simple_street_canyon`)** on NVIDIA CUDA (`cuda:0`) with CPU fallback, full manifests, random seeds, and lossless `complex64` preservation.
