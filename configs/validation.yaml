@@ -1,0 +1,97 @@
+# SignalTrust — Data Quality & Reliability Policy Configuration
+# Thresholds are explicit, configurable, and documented. Scores are transparent
+# indicators across dimensions and NOT proof of scientific validity.
+
+schema_version: "1.0.0"
+
+scoring_weights:
+  completeness: 0.22
+  validity: 0.25
+  consistency: 0.15
+  uniqueness: 0.13
+  temporal_integrity: 0.10
+  metadata_integrity: 0.15
+
+thresholds:
+  # Value validation bounds
+  snr_db_min: -30.0
+  snr_db_max: 60.0
+  max_null_ratio_warn: 0.01
+  max_null_ratio_critical: 0.10
+  max_duplicate_ratio_warn: 0.01
+  max_duplicate_ratio_critical: 0.15
+
+  # Wireless-specific sanity thresholds (documented assumptions for normalized channels)
+  channel_magnitude_max_critical: 100.0
+  channel_power_db_min_warn: -60.0
+  channel_power_db_max_warn: 30.0
+  zero_channel_ratio_warn: 0.05
+  snr_metadata_tolerance_db: 2.0
+
+  # Temporal checks (applied only when dataset contract includes timestamps)
+  temporal_max_gap_factor: 10.0
+  temporal_require_monotonic: true
+  temporal_allow_duplicate_timestamps: true
+
+  # Statistical drift detection (comparing candidate dataset vs baseline/reference)
+  drift_mean_shift_z_warn: 2.5
+  drift_mean_shift_z_critical: 4.5
+  drift_variance_ratio_warn: 2.5
+  drift_ks_pvalue_warn: 0.01
+  outlier_iqr_multiplier: 3.0
+  outlier_ratio_warn: 0.05
+  ml_anomaly_enabled: true
+  ml_anomaly_contamination: 0.03
+  ml_anomaly_min_rows: 50
+  ml_anomaly_ratio_warn: 0.06
+
+# Eligibility gates for ML-ready export
+export_eligibility:
+  min_overall_score_ready: 80.0
+  min_overall_score_warning: 60.0
+  block_on_critical_failures: true
+  require_audit_reason_for_override: true
+
+# Dataset contract profiles
+contracts:
+  canonical_channel_observation:
+    required_columns:
+      - sample_id
+      - experiment_id
+      - scenario_id
+      - snr_db
+      - h_real
+      - h_imag
+    complex_pairs:
+      - real: h_real
+        imag: h_imag
+        name: channel_coefficient
+    optional_timestamp_column: timestamp_utc
+    allow_extra_columns: true
+
+  aerial_iq_observation:
+    required_columns:
+      - sample_id
+      - experiment_id
+      - scenario_id
+      - rx_ant
+      - subcarrier_idx
+      - symbol_idx
+      - h_real
+      - h_imag
+    complex_pairs:
+      - real: h_real
+        imag: h_imag
+        name: iq_sample
+    optional_timestamp_column: timestamp_utc
+    allow_extra_columns: true
+
+  external_tabular_rf:
+    required_columns:
+      - sample_id
+      - experiment_id
+      - scenario_id
+      - snr_db
+    complex_pairs: []
+    optional_timestamp_column: timestamp_utc
+    allow_extra_columns: true

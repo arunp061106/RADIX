@@ -1,0 +1,101 @@
+# RADIX Simulation Configuration (NVIDIA Sionna 2.x / PyTorch)
+# All generated datasets are explicitly labeled as synthetic_simulation.
+
+default_scenario: "3gpp_umi_ofdm_cdl"
+schema_version: "1.0.0"
+
+hardware:
+  preferred_device: "auto" # auto | cuda | cpu
+  max_batch_size: 32
+  precision: "complex64"
+
+scenarios:
+  awgn_qpsk_link:
+    description: "Reproducible baseband AWGN channel with complex noise observations"
+    channel_model: "AWGN"
+    carrier_frequency_hz: 3.5e9
+    subcarrier_spacing_hz: 30000
+    num_subcarriers: 64
+    num_ofdm_symbols: 14
+    num_tx: 1
+    num_tx_ant: 1
+    num_rx: 1
+    num_rx_ant: 1
+    batch_size: 16
+    snr_db_range: [-5.0, 0.0, 5.0, 10.0, 15.0, 20.0]
+    default_seed: 42
+
+  3gpp_tdl_ofdm:
+    description: "3GPP TR 38.901 Tapped Delay Line (TDL) multipath OFDM channel"
+    channel_model: "TDL"
+    tdl_model: "A" # A | B | C | D | E
+    delay_spread_s: 100.0e-9
+    carrier_frequency_hz: 3.5e9
+    subcarrier_spacing_hz: 30000
+    num_subcarriers: 64
+    num_ofdm_symbols: 14
+    num_tx: 1
+    num_tx_ant: 1
+    num_rx: 1
+    num_rx_ant: 2
+    min_speed_mps: 0.0
+    max_speed_mps: 3.0
+    batch_size: 8
+    snr_db_range: [-5.0, 0.0, 5.0, 10.0, 15.0, 20.0]
+    default_seed: 42
+
+  3gpp_umi_ofdm_cdl:
+    description: "3GPP TR 38.901 Clustered Delay Line (CDL) MIMO OFDM channel"
+    channel_model: "CDL"
+    cdl_model: "B" # A | B | C | D | E
+    delay_spread_s: 300.0e-9
+    carrier_frequency_hz: 3.5e9
+    subcarrier_spacing_hz: 30000
+    num_subcarriers: 64
+    num_ofdm_symbols: 14
+    num_tx: 1
+    num_tx_ant: 2
+    num_rx: 1
+    num_rx_ant: 2
+    min_speed_mps: 0.0
+    max_speed_mps: 10.0
+    direction: "uplink"
+    batch_size: 8
+    snr_db_range: [-5.0, 0.0, 5.0, 10.0, 15.0, 20.0]
+    default_seed: 42
+
+  6g_subthz_cdl_c:
+    description: "High-frequency NLOS CDL-C scenario for 6G research exploration (synthetic)"
+    channel_model: "CDL"
+    cdl_model: "C"
+    delay_spread_s: 50.0e-9
+    carrier_frequency_hz: 28.0e9
+    subcarrier_spacing_hz: 120000
+    num_subcarriers: 64
+    num_ofdm_symbols: 14
+    num_tx: 1
+    num_tx_ant: 2
+    num_rx: 1
+    num_rx_ant: 2
+    min_speed_mps: 0.0
+    max_speed_mps: 5.0
+    direction: "downlink"
+    batch_size: 8
+    snr_db_range: [0.0, 5.0, 10.0, 15.0, 20.0, 25.0]
+    default_seed: 101
+
+  ray_tracing_street_canyon:
+    description: "Deterministic 3D Ray Tracing in urban street canyon via Sionna RT (OptiX CUDA)"
+    channel_model: "RAY_TRACING"
+    rt_scene: "simple_street_canyon"
+    carrier_frequency_hz: 3.5e9
+    subcarrier_spacing_hz: 30000
+    num_subcarriers: 64
+    num_ofdm_symbols: 14
+    num_tx: 1
+    num_tx_ant: 2
+    num_rx: 1
+    num_rx_ant: 2
+    batch_size: 4
+    snr_db_range: [0.0, 10.0, 20.0]
+    default_seed: 42

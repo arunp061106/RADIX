@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.coverage
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Local environment & runtime data
+.env
+data/raw/*
+data/silver/*
+data/gold/*
+data/rejected/*
+data/catalog/*
+data/manifests/*
+data/exports/*
+!data/**/.gitkeep
+reports/*.json
+
+frontend/tsconfig.tsbuildinfo

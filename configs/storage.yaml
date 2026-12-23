@@ -1,0 +1,37 @@
+# RADIX Storage & Catalog Configuration
+# Local filesystem backend with an abstract interface for future object storage.
+
+backend: "local"
+base_data_dir: "data"
+
+layers:
+  raw: "data/raw"
+  silver: "data/silver"
+  gold: "data/gold"
+  rejected: "data/rejected"
+  catalog: "data/catalog"
+  manifests: "data/manifests"
+  exports: "data/exports"
+
+duckdb:
+  path: "data/catalog/radix.duckdb"
+
+parquet:
+  compression: "zstd"
+  compression_level: 3
+  row_group_size: 100000
+  # Partition only when beneficial to avoid excessive small files
+  silver_partition_cols: []
+  gold_partition_cols: []
+  silver_partition_threshold_rows: 250000
+
+security:
+  max_upload_mb: 100
+  allowed_extensions:
+    - ".csv"
+    - ".parquet"
+    - ".npz"
+    - ".npy"
+    - ".h5"
+    - ".hdf5"
+    - ".json"

@@ -1,0 +1,5 @@
+# RADIX GPU simulation & acceleration dependencies (NVIDIA Sionna 2.x / PyTorch)
+# Install PyTorch CUDA wheel first, e.g.:
+#   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+torch>=2.9.1
+sionna>=2.2.0

@@ -1,0 +1,22 @@
+services:
+  radix-api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    ports:
+      - "8000:8000"
+    environment:
+      RADIX_ENVIRONMENT: production
+      RADIX_DATA_DIR: /app/data
+    volumes:
+      - ../data:/app/data
+      - ../reports:/app/reports
+
+  radix-ui:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - radix-api
