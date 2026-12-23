@@ -29,7 +29,7 @@ It transforms simulated and real-world RF/wireless measurements into validated, 
 ## Core Capabilities
 
 - **Wireless Data Generation (`Module A`):** Reproducible 3GPP `TDL`, `CDL` MIMO, `AWGN`, and **3D Ray Tracing (`sionna-rt` `simple_street_canyon`)** on NVIDIA CUDA (`cuda:0`) with CPU fallback, full manifests, random seeds, and lossless `complex64` preservation.
-- **Multi-Source Ingestion (`Module B`):** Sionna `.npz`, `.csv`, `.parquet`, NumPy `.npy`/`.npz`, `.json`, and **NVIDIA Aerial (`pyAerial` / `cuPHY`) HDF5** test vectors (compound `re`/`im` and complex IQ arrays), plus async `BackgroundTasks` job endpoints (`/api/v1/jobs/*`).
+- **Multi-Source Ingestion (`Module B`):** Sionna `.npz`, `.csv`, `.parquet`, NumPy `.npy`/`.npz`, `.json`, and **NVIDIA Aerial (`pyAerial` / `cuPHY`) HDF5** test vectors (compound `re`/`im` and complex IQ arrays; tested on synthetic HDF5 fixtures matching cuPHY conventions rather than live NGC `pyAerial` containers), plus async `BackgroundTasks` job endpoints (`/api/v1/jobs/*`).
 - **Layered Architecture (`Module C`):** Immutable **Raw** → lossless **Silver** (`h_real`, `h_imag`, magnitude, phase, dB power) → aggregated **Gold** summaries + isolated **Rejected** quarantine layer.
 - **SignalTrust Quality Engine (`Module D`):** Structural, null/NaN/Inf, range, complex-pair, duplicate, temporal, metadata, statistical drift (KS test, z-shift, variance ratio), and `IsolationForest` anomaly checks with transparent 6-dimension scoring.
 - **Storage, Lineage & Export (`Modules E–H`):** ZSTD Parquet, DuckDB SQL catalog, SHA-256 provenance, reproducible train/val/test splits, readiness reports, and `.parquet` / `.csv` / `.npz` / PyTorch `.pt` exports with audited override gates.
@@ -113,8 +113,11 @@ npm install
 npm run build
 cd ..
 
-# Starts unified FastAPI + React app at http://127.0.0.1:8000
+# Starts unified FastAPI + React app at http://127.0.0.1:8000 (Windows)
 .\scripts\start_radix.ps1
+
+# Or cross-platform:
+uvicorn backend.app.api.main:app --host 127.0.0.1 --port 8000
 ```
 
 Open **`http://127.0.0.1:8000`** for the **RADIX** UI and **`http://127.0.0.1:8000/docs`** for the OpenAPI docs.
