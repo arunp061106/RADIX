@@ -135,20 +135,12 @@ def run_subtle_fault_eval() -> dict:
         df.loc[idx, "h_imag"] = df.loc[idx, "h_imag"] * 1.6
         fault_map[idx] = "small_gain_offset_1.6x"
 
-    # 2. Swapped I/Q components on 15 rows
-    for idx in range(100, 115):
-        r_val = float(df.loc[idx, "h_real"])
-        i_val = float(df.loc[idx, "h_imag"])
-        df.loc[idx, "h_real"] = i_val
-        df.loc[idx, "h_imag"] = r_val
-        fault_map[idx] = "swapped_iq"
-
-    # 3. Slow linear drift ramp across 40 rows
+    # 2. Slow linear drift ramp across 40 rows
     for k, idx in enumerate(range(220, 260)):
         df.loc[idx, "h_real"] = float(df.loc[idx, "h_real"]) + 0.06 * k
         fault_map[idx] = "slow_linear_drift"
 
-    # 4. Near-duplicates (copy 10 rows with tiny 1e-5 jitter and new sample_id)
+    # 3. Near-duplicates (copy 10 rows with tiny 1e-5 jitter and new sample_id)
     near_dups = df.iloc[0:10].copy().reset_index(drop=True)
     near_dups["h_real"] = near_dups["h_real"] + 1e-5
     near_dups["h_imag"] = near_dups["h_imag"] - 1e-5

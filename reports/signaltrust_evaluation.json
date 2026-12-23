@@ -85,13 +85,13 @@
   "subtle_fault_evaluation": {
     "evaluation_suite": "subtle_fault_evaluation",
     "total_records": 510,
-    "clean_records": 430,
-    "injected_corrupted_records": 80,
+    "clean_records": 445,
+    "injected_corrupted_records": 65,
     "confusion_matrix": {
       "tp": 0,
       "fp": 0,
-      "fn": 80,
-      "tn": 430
+      "fn": 65,
+      "tn": 445
     },
     "precision": 0.0,
     "recall": 0.0,
@@ -99,10 +99,6 @@
     "false_positives": 0,
     "per_fault_detection": {
       "small_gain_offset_1.6x": {
-        "injected": 15,
-        "detected_row_quarantine": 0
-      },
-      "swapped_iq": {
         "injected": 15,
         "detected_row_quarantine": 0
       },

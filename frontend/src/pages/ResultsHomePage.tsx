@@ -21,11 +21,16 @@ interface BenchmarkData {
   data_pipeline?: { duckdb_agg_query_ms?: number; validation_rps?: number; row_count?: number }
 }
 
-interface EvalData {
+interface EvalSuite {
   precision?: number
   recall?: number
   injected_corrupted_records?: number
   confusion_matrix?: { tp: number; fp: number; fn: number; tn: number }
+}
+
+interface EvalData {
+  rule_check?: EvalSuite
+  subtle_fault_evaluation?: EvalSuite
 }
 
 export function ResultsHomePage({
@@ -75,7 +80,7 @@ export function ResultsHomePage({
     fetch('/api/v1/reports/benchmark').then((r) => (r.ok ? r.json() : null)).then(setBenchmark).catch(() => {})
     fetch('/api/v1/reports/signaltrust-evaluation')
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => setEvalReport(d?.rule_check ?? d))
+      .then((d) => setEvalReport(d))
       .catch(() => {})
   }, [])
 
@@ -186,18 +191,16 @@ export function ResultsHomePage({
           </div>
         </div>
         <div className="metric-cell">
-          <div className="metric-k">{viewMode === 'simple' ? 'Errors Caught' : 'SignalTrust Fault Recall'}</div>
+          <div className="metric-k">Rule check</div>
           <div className="metric-v">
-            {evalReport?.confusion_matrix
-              ? `${evalReport.confusion_matrix.tp}/${evalReport.injected_corrupted_records}`
+            {evalReport?.rule_check?.confusion_matrix
+              ? `${evalReport.rule_check.confusion_matrix.tp}/${evalReport.rule_check.injected_corrupted_records}`
               : `${overview?.total_rejected_records ?? 0} caught`}
           </div>
           <div className="metric-note">
-            {viewMode === 'simple'
-              ? '100% of test errors caught automatically'
-              : evalReport
-                ? `Precision ${evalReport.precision?.toFixed(2)} · Recall ${evalReport.recall?.toFixed(2)}`
-                : 'Labelled fault benchmark'}
+            {evalReport?.rule_check
+              ? `Rule P=${evalReport.rule_check.precision?.toFixed(2)} R=${evalReport.rule_check.recall?.toFixed(2)} · Subtle ${evalReport.subtle_fault_evaluation?.confusion_matrix?.tp ?? 0}/${evalReport.subtle_fault_evaluation?.injected_corrupted_records ?? 0}`
+              : 'Labelled fault benchmark'}
           </div>
         </div>
         <div className="metric-cell">

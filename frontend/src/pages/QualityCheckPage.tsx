@@ -23,7 +23,10 @@ export function QualityCheckPage({
   const [selectedId, setSelectedId] = useState<string>('')
   const [compareId, setCompareId] = useState<string>('')
   const [sevFilter, setSevFilter] = useState<'all' | 'critical' | 'warning'>('all')
-  const [evalStats, setEvalStats] = useState<{ precision: number; recall: number; f1_score: number; injected_corrupted_records: number } | null>(null)
+  const [evalStats, setEvalStats] = useState<{
+    rule_check?: { precision: number; recall: number; injected_corrupted_records: number; confusion_matrix?: { tp: number } }
+    subtle_fault_evaluation?: { precision: number; recall: number; injected_corrupted_records: number; confusion_matrix?: { tp: number } }
+  } | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -41,7 +44,7 @@ export function QualityCheckPage({
       .catch((e) => setError((e as Error).message))
     fetch('/api/v1/reports/signaltrust-evaluation')
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => setEvalStats(d?.rule_check ?? d))
+      .then((d) => setEvalStats(d))
       .catch(() => {})
   }, [initialDatasetId])
 
@@ -254,11 +257,25 @@ export function QualityCheckPage({
             )}
           </div>
 
-          {evalStats && (
+          {evalStats?.rule_check && (
             <div className="notice notice-info">
               <span>
-                <strong>Verified detector accuracy:</strong> In controlled fault-injection testing ({evalStats.injected_corrupted_records} bad rows), SignalTrust achieved{' '}
-                <strong>{Math.round(evalStats.precision * 100)}% precision</strong> and <strong>{Math.round(evalStats.recall * 100)}% recall</strong> (F1 = {evalStats.f1_score}).
+                <strong>Rule check:</strong> Caught{' '}
+                <strong>
+                  {evalStats.rule_check.confusion_matrix?.tp ?? 0}/{evalStats.rule_check.injected_corrupted_records}
+                </strong>{' '}
+                obvious faults ({Math.round(evalStats.rule_check.precision * 100)}% precision,{' '}
+                {Math.round(evalStats.rule_check.recall * 100)}% recall).{' '}
+                {evalStats.subtle_fault_evaluation && (
+                  <>
+                    <strong>Subtle faults:</strong> Caught{' '}
+                    <strong>
+                      {evalStats.subtle_fault_evaluation.confusion_matrix?.tp ?? 0}/
+                      {evalStats.subtle_fault_evaluation.injected_corrupted_records}
+                    </strong>{' '}
+                    ({Math.round(evalStats.subtle_fault_evaluation.recall * 100)}% recall).
+                  </>
+                )}
               </span>
             </div>
           )}

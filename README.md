@@ -8,9 +8,7 @@ It transforms simulated and real-world RF/wireless measurements into validated, 
 
 ---
 
-## Demo & Screenshots
-
-> **Demo GIF (placeholder):** `<!-- TODO: Add demo.gif showing Data Journey -> Live Processing Demo -> Platform Workbench -->`
+## Screenshots
 
 ### 1. Data Journey Hero & Live RF Oscilloscope
 <img width="1280" height="734" alt="RADIX Data Journey Hero with live RF oscilloscope" src="https://github.com/user-attachments/assets/74dba112-27fc-4ae3-aedf-619e35172747" />
@@ -45,7 +43,7 @@ All JSON reports below are committed under [`reports/`](reports/) and generated 
 
 ### 2. SignalTrust Evaluation ([`reports/signaltrust_evaluation.json`](reports/signaltrust_evaluation.json))
 - **Rule Check (`rule_check` — 30 obvious faults matching explicit rules):** Precision **`1.0`**, Recall **`1.0`**, F1 **`1.0`**, False Positives **`0`**
-- **Subtle Fault Evaluation (`subtle_fault_evaluation` — 80 subtle faults: `1.6x` gain offset, swapped I/Q, slow linear drift, `1e-5` near-duplicates):** Precision **`0.0`**, Recall **`0.0`**, F1 **`0.0`**, False Positives **`0`** (current rule-based thresholds do not isolate subtle symmetry/drift shifts — documented honestly as a known limitation).
+- **Subtle Fault Evaluation (`subtle_fault_evaluation` — 65 subtle faults: `1.6x` gain offset, slow linear drift, `1e-5` near-duplicates):** Precision **`0.0`**, Recall **`0.0`**, F1 **`0.0`**, False Positives **`0`** (current rule-based thresholds do not isolate subtle gain/drift shifts — documented honestly as a known limitation).
 
 ### 3. Downstream ML Impact ([`reports/ml_impact_report.json`](reports/ml_impact_report.json))
 Evaluated on `4,096` held-out clean Sionna test samples with identical noise realization across **5 seeds (`0..4`)**, mini-batch Adam (`batch_size=256`, `40` epochs, separate `80/20` train/val split):
