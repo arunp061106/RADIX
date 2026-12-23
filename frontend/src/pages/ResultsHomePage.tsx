@@ -73,7 +73,10 @@ export function ResultsHomePage({
       })
       .catch((e) => setError((e as Error).message))
     fetch('/api/v1/reports/benchmark').then((r) => (r.ok ? r.json() : null)).then(setBenchmark).catch(() => {})
-    fetch('/api/v1/reports/signaltrust-evaluation').then((r) => (r.ok ? r.json() : null)).then(setEvalReport).catch(() => {})
+    fetch('/api/v1/reports/signaltrust-evaluation')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => setEvalReport(d?.rule_check ?? d))
+      .catch(() => {})
   }, [])
 
   const activeDs = silver.find((d) => d.dataset_id === activeId)

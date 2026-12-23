@@ -1,0 +1,171 @@
+{
+  "experiment": "downstream_ml_channel_denoiser",
+  "device": "cuda",
+  "training_config": {
+    "epochs": 40,
+    "batch_size": 256,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "train_val_split": "80/20"
+  },
+  "held_out_test_samples": 4096,
+  "injected_fault_rows": 184,
+  "simple_filter_kept_rows": 5960,
+  "signaltrust_quarantined_rows": 184,
+  "baselines_on_same_test_set": {
+    "noisy_input_y": {
+      "test_mse": 0.179959,
+      "test_nmse_db": -4.438
+    },
+    "analytical_shrinkage_mmse": {
+      "test_mse": 0.107259,
+      "test_nmse_db": -6.685
+    }
+  },
+  "uncleaned_raw_model": {
+    "seeds_run": 5,
+    "diverged_count": 5,
+    "test_mse_mean": null,
+    "test_mse_std": null,
+    "test_nmse_db_mean": null,
+    "test_nmse_db_std": null,
+    "test_nmse_db_min": null,
+    "test_nmse_db_max": null,
+    "per_seed": [
+      {
+        "seed": 0,
+        "diverged_nan": true,
+        "val_mse": null,
+        "test_mse": null,
+        "test_nmse_db": null
+      },
+      {
+        "seed": 1,
+        "diverged_nan": true,
+        "val_mse": null,
+        "test_mse": null,
+        "test_nmse_db": null
+      },
+      {
+        "seed": 2,
+        "diverged_nan": true,
+        "val_mse": null,
+        "test_mse": null,
+        "test_nmse_db": null
+      },
+      {
+        "seed": 3,
+        "diverged_nan": true,
+        "val_mse": null,
+        "test_mse": null,
+        "test_nmse_db": null
+      },
+      {
+        "seed": 4,
+        "diverged_nan": true,
+        "val_mse": null,
+        "test_mse": null,
+        "test_nmse_db": null
+      }
+    ]
+  },
+  "dropna_range_filter_model": {
+    "seeds_run": 5,
+    "diverged_count": 0,
+    "test_mse_mean": 0.113633,
+    "test_mse_std": 0.001228,
+    "test_nmse_db_mean": -6.435,
+    "test_nmse_db_std": 0.047,
+    "test_nmse_db_min": -6.505,
+    "test_nmse_db_max": -6.36,
+    "per_seed": [
+      {
+        "seed": 0,
+        "diverged_nan": false,
+        "val_mse": 0.098499,
+        "test_mse": 0.111812,
+        "test_nmse_db": -6.505
+      },
+      {
+        "seed": 1,
+        "diverged_nan": false,
+        "val_mse": 0.098861,
+        "test_mse": 0.115597,
+        "test_nmse_db": -6.36
+      },
+      {
+        "seed": 2,
+        "diverged_nan": false,
+        "val_mse": 0.098524,
+        "test_mse": 0.113105,
+        "test_nmse_db": -6.455
+      },
+      {
+        "seed": 3,
+        "diverged_nan": false,
+        "val_mse": 0.097807,
+        "test_mse": 0.113925,
+        "test_nmse_db": -6.423
+      },
+      {
+        "seed": 4,
+        "diverged_nan": false,
+        "val_mse": 0.09768,
+        "test_mse": 0.113725,
+        "test_nmse_db": -6.431
+      }
+    ]
+  },
+  "signaltrust_cleaned_model": {
+    "seeds_run": 5,
+    "diverged_count": 0,
+    "test_mse_mean": 0.114445,
+    "test_mse_std": 0.001034,
+    "test_nmse_db_mean": -6.404,
+    "test_nmse_db_std": 0.039,
+    "test_nmse_db_min": -6.468,
+    "test_nmse_db_max": -6.355,
+    "per_seed": [
+      {
+        "seed": 0,
+        "diverged_nan": false,
+        "val_mse": 0.096689,
+        "test_mse": 0.113863,
+        "test_nmse_db": -6.426
+      },
+      {
+        "seed": 1,
+        "diverged_nan": false,
+        "val_mse": 0.096952,
+        "test_mse": 0.112759,
+        "test_nmse_db": -6.468
+      },
+      {
+        "seed": 2,
+        "diverged_nan": false,
+        "val_mse": 0.096808,
+        "test_mse": 0.115744,
+        "test_nmse_db": -6.355
+      },
+      {
+        "seed": 3,
+        "diverged_nan": false,
+        "val_mse": 0.096062,
+        "test_mse": 0.114986,
+        "test_nmse_db": -6.383
+      },
+      {
+        "seed": 4,
+        "diverged_nan": false,
+        "val_mse": 0.096939,
+        "test_mse": 0.114875,
+        "test_nmse_db": -6.387
+      }
+    ]
+  }
+}

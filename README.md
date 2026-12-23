@@ -8,19 +8,23 @@ It transforms simulated and real-world RF/wireless measurements into validated, 
 
 ---
 
-## Images
+## Demo & Screenshots
 
+> **Demo GIF (placeholder):** `<!-- TODO: Add demo.gif showing Data Journey -> Live Processing Demo -> Platform Workbench -->`
 
-<img width="1280" height="734" alt="image" src="https://github.com/user-attachments/assets/74dba112-27fc-4ae3-aedf-619e35172747" />
+### 1. Data Journey Hero & Live RF Oscilloscope
+<img width="1280" height="734" alt="RADIX Data Journey Hero with live RF oscilloscope" src="https://github.com/user-attachments/assets/74dba112-27fc-4ae3-aedf-619e35172747" />
+*Minimalist editorial overview with a live scrolling `Re(h)` / `Im(h)` RF oscilloscope and SignalTrust fault gate.*
 
+### 2. Tower-to-Trust Interactive Story & Robot Guide
+<img width="896" height="487" alt="RADIX Tower-to-Trust interactive story with robot narrator" src="https://github.com/user-attachments/assets/520bc495-6533-4823-8988-e6f343c93252" />
+*Five-stage pipeline narrated in real time by the RADIX guide robot with stage-synchronized 3GPP OFDM & SignalTrust canvas visuals.*
 
-<img width="896" height="487" alt="image" src="https://github.com/user-attachments/assets/520bc495-6533-4823-8988-e6f343c93252" />
+### 3. Platform Workbench & Signal Analysis
+<img width="965" height="670" alt="RADIX Platform Workbench with I/Q constellation and power distribution" src="https://github.com/user-attachments/assets/1ca9736d-ee6d-4e0b-b087-5448c1d58744" />
+*Complex `Re(h)` vs `Im(h)` I/Q constellation and `dB` power distribution with per-point hover inspection cards and SignalTrust validation status.*
 
-
-<img width="965" height="670" alt="image" src="https://github.com/user-attachments/assets/1ca9736d-ee6d-4e0b-b087-5448c1d58744" />
-
-
-
+---
 
 ## Core Capabilities
 
@@ -32,15 +36,36 @@ It transforms simulated and real-world RF/wireless measurements into validated, 
 
 ---
 
-## Verified Local Results (Windows 11 · RTX 4050 6 GB · Python 3.12)
+## Verified Local Results & Evidence (`reports/`)
 
-- **Automated Tests (`pytest backend/tests -v`):** **`17 / 17` passed**
-- **SignalTrust Labelled Evaluation (`scripts/evaluate_signaltrust.py`):** **Precision `1.0` · Recall `1.0` · F1 `1.0`** (`30 / 30` injected faults caught)
-- **Downstream ML Impact (`scripts/train_channel_estimator.py`):**
-  - Uncleaned raw data (with faults): **diverged to `NaN` at epoch 1** (`test_nmse_db: +0.439 dB`)
-  - SignalTrust-cleaned Silver `.pt` export: **converged cleanly** (`test_mse: 0.145536`, **`test_nmse_db: -5.36 dB`**)
-- **CPU vs GPU Benchmark (`scripts/benchmark_radix.py`):** **`8.14×` GPU speedup** on complex MIMO-OFDM (`0.0125s` CUDA vs `0.1018s` CPU) and **`10.54 ms`** DuckDB aggregation over `50,000` Parquet rows.
-- **Real 5G Trace Ingestion (`scripts/ingest_real_5g_dataset.py`):** Ingested `1,500` real 5G measurements from `uccmisl/5Gdataset` (`external_measurement`) with statistical drift detection vs Sionna.
+All JSON reports below are committed under [`reports/`](reports/) and generated directly by the scripts in [`scripts/`](scripts/).
+
+### 1. Automated Tests
+- **`pytest backend/tests -v`:** **`17 / 17` passed** (`9.66s`)
+
+### 2. SignalTrust Evaluation ([`reports/signaltrust_evaluation.json`](reports/signaltrust_evaluation.json))
+- **Rule Check (`rule_check` — 30 obvious faults matching explicit rules):** Precision **`1.0`**, Recall **`1.0`**, F1 **`1.0`**, False Positives **`0`**
+- **Subtle Fault Evaluation (`subtle_fault_evaluation` — 80 subtle faults: `1.6x` gain offset, swapped I/Q, slow linear drift, `1e-5` near-duplicates):** Precision **`0.0`**, Recall **`0.0`**, F1 **`0.0`**, False Positives **`0`** (current rule-based thresholds do not isolate subtle symmetry/drift shifts — documented honestly as a known limitation).
+
+### 3. Downstream ML Impact ([`reports/ml_impact_report.json`](reports/ml_impact_report.json))
+Evaluated on `4,096` held-out clean Sionna test samples with identical noise realization across **5 seeds (`0..4`)**, mini-batch Adam (`batch_size=256`, `40` epochs, separate `80/20` train/val split):
+
+| Method / Training Data | Diverged Seeds | Test MSE (mean ± std) | Test NMSE (dB, mean ± std) |
+|---|---:|---:|---:|
+| Noisy input baseline (`y`) | — | `0.179959` | `-4.438 dB` |
+| Analytical shrinkage (`y · snr / (1 + snr)`) | — | `0.107259` | `-6.685 dB` |
+| Uncleaned raw data (with `NaN` / outliers) | `5 / 5` | `NaN` | `NaN` |
+| Simple `dropna()` + range filter baseline | `0 / 5` | `0.113633 ± 0.001233` | `-6.435 ± 0.047 dB` (`-6.505` to `-6.360`) |
+| SignalTrust-cleaned Silver `.pt` export | `0 / 5` | `0.114445 ± 0.001034` | `-6.404 ± 0.039 dB` (`-6.468` to `-6.355`) |
+
+> **Takeaway:** On simple `NaN` and out-of-range faults, `dropna()` + range filtering matches SignalTrust's downstream MSE (`-6.435 dB` vs `-6.404 dB`). SignalTrust's value is auditability, quarantine isolation, schema/duplicate/temporal checks, and lineage — not outperforming `dropna()` on pure `NaN` removal. The closed-form shrinkage formula remains Bayes-optimal for pointwise unit-power Rayleigh denoising (`-6.685 dB`).
+
+### 4. Synthetic Complex Matrix/FFT & Pipeline Benchmark ([`reports/benchmark_cpu_vs_gpu.json`](reports/benchmark_cpu_vs_gpu.json))
+- **Synthetic complex matrix/FFT workload** (`6,881,280` complex elements — *not* the Sionna simulation pipeline): `0.1043s` CPU vs `0.0129s` RTX 4050 CUDA (**`8.09×` speedup**, `28.25 MB` peak VRAM)
+- **50,000-row data pipeline:** CSV read `0.1202s` (`416.0k` rows/s), SignalTrust validation `0.8867s` (`56.4k` rows/s), Silver+Gold transform `0.0305s`, Parquet ZSTD write `0.0571s` (`1.24×` smaller than CSV), DuckDB SQL aggregation **`9.81 ms`**
+
+### 5. Real 5G Trace Ingestion
+- **`scripts/ingest_real_5g_dataset.py`:** Ingested `1,500` real 5G measurements from `uccmisl/5Gdataset` (`external_measurement`) with statistical drift comparison vs Sionna (`ks_statistic: 0.342`, `ks_pvalue: 0.0`).
 
 ---
 
@@ -95,34 +120,6 @@ cd ..
 Open **`http://127.0.0.1:8000`** for the **RADIX** UI and **`http://127.0.0.1:8000/docs`** for the OpenAPI docs.
 
 ---
-
-## Repository Structure
-
-```text
-radix/
-├── backend/
-│   ├── app/
-│   │   ├── api/            # FastAPI routes + SPA serving
-│   │   ├── core/           # Settings, structured logging, SHA-256 hashing
-│   │   ├── schemas/        # Pydantic v2 data contracts
-│   │   ├── simulation/     # NVIDIA Sionna PHY + Sionna RT generator
-│   │   ├── ingestion/      # Multi-source adapters (Sionna, CSV, Parquet, NumPy, Aerial HDF5)
-│   │   ├── validation/     # SignalTrust quality & drift engine
-│   │   ├── transformation/ # Raw -> Silver -> Gold standardization
-│   │   ├── storage/        # LocalStorageBackend + DuckDB catalog
-│   │   ├── lineage/        # Lineage graph & reproducibility reports
-│   │   ├── analytics/      # DuckDB SQL analytics engine
-│   │   ├── export/         # Parquet / CSV / NPZ / PyTorch .pt exporter
-│   │   └── services/       # Pipeline orchestration & BackgroundTasks job manager
-│   └── tests/              # 17 automated pytest tests
-├── frontend/               # React + TypeScript + Vite SPA
-├── configs/                # simulation.yaml, validation.yaml, storage.yaml
-├── scripts/                # Verification, seeding, benchmarks, ML impact, real 5G ingestion
-├── docs/                   # Architecture & NVIDIA Aerial integration guides
-├── docker/                 # Dockerfiles & docker-compose.yml
-├── notebooks/              # Walkthrough notebook
-└── requirements/           # base.txt, gpu.txt, dev.txt
-```
 
 ## License
 

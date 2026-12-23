@@ -1,0 +1,130 @@
+{
+  "rule_check": {
+    "evaluation_suite": "rule_check",
+    "total_records": 505,
+    "clean_records": 475,
+    "injected_corrupted_records": 30,
+    "confusion_matrix": {
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "tn": 475
+    },
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "false_positives": 0,
+    "per_fault_detection": {
+      "infinite_h_real": {
+        "injected": 5,
+        "detected_row_quarantine": 5
+      },
+      "nan_h_imag": {
+        "injected": 5,
+        "detected_row_quarantine": 5
+      },
+      "snr_out_of_range": {
+        "injected": 5,
+        "detected_row_quarantine": 5
+      },
+      "extreme_magnitude": {
+        "injected": 5,
+        "detected_row_quarantine": 5
+      },
+      "invalid_timestamp": {
+        "injected": 5,
+        "detected_row_quarantine": 5
+      },
+      "duplicate_record": {
+        "injected": 5,
+        "detected_row_quarantine": 5
+      }
+    },
+    "dataset_level_issues_triggered": [
+      {
+        "rule_id": "VAL_INFINITE_H_REAL",
+        "severity": "critical",
+        "affected_count": 5
+      },
+      {
+        "rule_id": "VAL_SNR_OUT_OF_RANGE",
+        "severity": "critical",
+        "affected_count": 5
+      },
+      {
+        "rule_id": "WIRELESS_INVALID_COMPLEX_COEFF",
+        "severity": "critical",
+        "affected_count": 10
+      },
+      {
+        "rule_id": "WIRELESS_EXTREME_CHANNEL_MAGNITUDE",
+        "severity": "critical",
+        "affected_count": 5
+      },
+      {
+        "rule_id": "INT_DUPLICATE_RECORDS",
+        "severity": "warning",
+        "affected_count": 5
+      },
+      {
+        "rule_id": "TEMP_INVALID_TIMESTAMPS",
+        "severity": "critical",
+        "affected_count": 5
+      },
+      {
+        "rule_id": "TEMP_OUT_OF_ORDER",
+        "severity": "warning",
+        "affected_count": 0
+      }
+    ],
+    "signaltrust_overall_score": 84.21,
+    "critical_count": 5,
+    "warning_count": 2,
+    "export_eligibility": "blocked"
+  },
+  "subtle_fault_evaluation": {
+    "evaluation_suite": "subtle_fault_evaluation",
+    "total_records": 510,
+    "clean_records": 430,
+    "injected_corrupted_records": 80,
+    "confusion_matrix": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 80,
+      "tn": 430
+    },
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1_score": 0.0,
+    "false_positives": 0,
+    "per_fault_detection": {
+      "small_gain_offset_1.6x": {
+        "injected": 15,
+        "detected_row_quarantine": 0
+      },
+      "swapped_iq": {
+        "injected": 15,
+        "detected_row_quarantine": 0
+      },
+      "slow_linear_drift": {
+        "injected": 40,
+        "detected_row_quarantine": 0
+      },
+      "near_duplicate_1e-5": {
+        "injected": 10,
+        "detected_row_quarantine": 0
+      }
+    },
+    "dataset_level_issues_triggered": [
+      {
+        "rule_id": "TEMP_OUT_OF_ORDER",
+        "severity": "warning",
+        "affected_count": 0
+      }
+    ],
+    "signaltrust_overall_score": 98.0,
+    "critical_count": 0,
+    "warning_count": 1,
+    "export_eligibility": "ready_with_warnings"
+  }
+}

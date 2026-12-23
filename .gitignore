@@ -20,6 +20,4 @@ data/catalog/*
 data/manifests/*
 data/exports/*
 !data/**/.gitkeep
-reports/*.json
-
 frontend/tsconfig.tsbuildinfo

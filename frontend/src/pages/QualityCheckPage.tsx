@@ -39,7 +39,10 @@ export function QualityCheckPage({
         }
       })
       .catch((e) => setError((e as Error).message))
-    fetch('/api/v1/reports/signaltrust-evaluation').then((r) => (r.ok ? r.json() : null)).then(setEvalStats).catch(() => {})
+    fetch('/api/v1/reports/signaltrust-evaluation')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => setEvalStats(d?.rule_check ?? d))
+      .catch(() => {})
   }, [initialDatasetId])
 
   const selected = reports.find((r) => r.report_id === selectedId)

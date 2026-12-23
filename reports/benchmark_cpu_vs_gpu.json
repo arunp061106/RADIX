@@ -1,0 +1,43 @@
+{
+  "torch_version": "2.11.0+cu128",
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "workload": {
+    "batch": 32,
+    "subcarriers": 256,
+    "symbols": 14,
+    "iterations": 15
+  },
+  "cpu": {
+    "device": "cpu",
+    "iterations": 15,
+    "total_complex_elements": 6881280,
+    "elapsed_s": 0.1043,
+    "elements_per_sec": 65946943.7,
+    "peak_gpu_memory_mb": null
+  },
+  "gpu": {
+    "device": "cuda",
+    "iterations": 15,
+    "total_complex_elements": 6881280,
+    "elapsed_s": 0.0129,
+    "elements_per_sec": 531911044.3,
+    "peak_gpu_memory_mb": 28.25
+  },
+  "speedup_gpu_vs_cpu": 8.09,
+  "data_pipeline": {
+    "row_count": 50000,
+    "gold_summary_rows": 6,
+    "csv_size_bytes": 3900242,
+    "parquet_zstd_size_bytes": 3139237,
+    "compression_ratio_vs_csv": 1.24,
+    "ingestion_read_s": 0.1202,
+    "ingestion_rps": 416043.6,
+    "signaltrust_validation_s": 0.8867,
+    "validation_rps": 56386.4,
+    "transform_silver_gold_s": 0.0305,
+    "parquet_write_s": 0.0571,
+    "parquet_read_s": 0.0506,
+    "duckdb_agg_query_ms": 9.81
+  }
+}
